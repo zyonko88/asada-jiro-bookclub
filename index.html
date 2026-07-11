@@ -161,6 +161,74 @@
     color: var(--accent);
   }
 
+  .mood-picker {
+    max-width: 1040px;
+    margin: 0 auto 4rem;
+    padding: 0 1.5rem;
+  }
+  .mood-heading {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1rem;
+    margin-bottom: 1.6rem;
+  }
+  .mood-heading h2 { font-size: 1.5rem; margin: 0 0 0.4rem; }
+  .mood-heading p { color: var(--text-muted); font-size: 0.88rem; margin: 0; }
+
+  .mood-buttons { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+  .mood-button {
+    flex: 1 1 190px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .mood-button-title {
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+  .mood-button-sub { font-size: 0.74rem; color: var(--text-muted); }
+  .mood-button:hover { border-color: var(--accent); }
+  .mood-button[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--panel);
+    box-shadow: 0 0 0 1px var(--accent) inset;
+  }
+
+  .mood-result {
+    margin-top: 1.8rem;
+    background: var(--panel);
+    border-radius: 10px;
+    padding: 1.6rem;
+    display: grid;
+    gap: 1.4rem;
+  }
+  .mood-result[hidden] { display: none; }
+  .mood-result-title { font-size: 1.1rem; margin: 0 0 0.8rem; }
+  .mood-book-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+  .mood-book-list li { display: flex; gap: 0.7rem; align-items: baseline; font-size: 0.88rem; flex-wrap: wrap; }
+  .mood-book-list .mood-book-title { font-weight: 600; flex-shrink: 0; }
+  .mood-book-list .mood-book-title a { color: var(--accent-strong); text-decoration: underline; text-underline-offset: 2px; }
+  .mood-book-list .mood-book-note { color: var(--text-muted); font-size: 0.84rem; }
+
+  .mood-pairing { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+  .mood-pairing-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.1rem; }
+  .mood-pairing-label { display: block; font-size: 0.68rem; letter-spacing: 0.12em; color: var(--accent-strong); margin-bottom: 0.35rem; }
+  .mood-pairing-value {
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 0.35rem;
+  }
+  .mood-pairing-note { font-size: 0.82rem; color: var(--text-muted); margin: 0; }
+
   .rooms {
     max-width: 1040px;
     margin: 0 auto;
@@ -404,6 +472,92 @@
     margin-top: 0.15rem;
   }
 
+  .roadmap {
+    max-width: 1040px;
+    margin: 4rem auto 0;
+    padding: 0 1.5rem;
+  }
+  .roadmap-heading {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1rem;
+    margin-bottom: 1.8rem;
+  }
+  .roadmap-heading h2 { font-size: 1.5rem; margin: 0 0 0.4rem; }
+  .roadmap-heading p { color: var(--text-muted); font-size: 0.88rem; margin: 0 0 1rem; }
+  .roadmap-progress-track {
+    height: 8px;
+    background: var(--panel);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .roadmap-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--brass-light), var(--accent));
+    transition: width 0.4s ease;
+  }
+  .roadmap-progress-text {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin: 0.5rem 0 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .roadmap-stage { margin-bottom: 1.8rem; }
+  .roadmap-stage-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.6rem;
+  }
+  .roadmap-stage-title {
+    font-size: 1.05rem;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .roadmap-stage-no {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    border: 1px solid var(--accent);
+    color: var(--accent-strong);
+    font-size: 0.72rem;
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    flex-shrink: 0;
+  }
+  .roadmap-stage-count { font-size: 0.74rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .roadmap-stage-desc { font-size: 0.82rem; color: var(--text-muted); margin: 0 0 0.9rem; }
+  .roadmap-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+  .roadmap-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.6rem 0.8rem;
+    font-size: 0.85rem;
+  }
+  .roadmap-item input[type="checkbox"] {
+    margin-top: 0.25rem;
+    width: 1rem;
+    height: 1rem;
+    accent-color: var(--accent-strong);
+    flex-shrink: 0;
+  }
+  .roadmap-item label { flex: 1; cursor: pointer; }
+  .roadmap-item-title { font-weight: 600; }
+  .roadmap-item-note { display: block; font-size: 0.76rem; color: var(--text-muted); margin-top: 0.15rem; }
+  .roadmap-item.is-read { opacity: 0.6; }
+  .roadmap-item.is-read .roadmap-item-title { text-decoration: line-through; text-decoration-color: var(--accent); }
+
   .site-footer {
     max-width: 880px;
     margin: 4rem auto 0;
@@ -431,7 +585,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .bar-fill, .map-toggle { transition: none; }
+    .bar-fill, .map-toggle, .roadmap-progress-bar { transition: none; }
   }
 </style>
 </head>
@@ -482,12 +636,31 @@
     </svg>
   </section>
 
+  <section class="mood-picker" aria-label="気分で選ぶ">
+    <div class="mood-heading">
+      <h2>今の気分で選ぶ</h2>
+      <p>読みたい気分のボタンを押すと、おすすめの作品と、お供の一杯・読む場所を提案します。</p>
+    </div>
+    <div class="mood-buttons" id="mood-buttons" role="group" aria-label="気分を選ぶ"></div>
+    <div class="mood-result" id="mood-result" hidden></div>
+  </section>
+
   <section class="rooms" aria-label="収録作品">
     <div class="rooms-heading">
       <h2>客室キー</h2>
       <p>扉を開けると、その本の「泣き所マップ」と宿泊者の声が見られます。</p>
     </div>
     <div class="room-grid" id="room-grid"></div>
+  </section>
+
+  <section class="roadmap" aria-label="全書読破ロードマップ">
+    <div class="roadmap-heading">
+      <h2>全書読破ロードマップ</h2>
+      <p>読み終えた本にチェックを入れると、あなたの足跡が刻まれていきます。焦らず、自分のペースで。</p>
+      <div class="roadmap-progress-track"><div class="roadmap-progress-bar" id="roadmap-progress-bar"></div></div>
+      <p class="roadmap-progress-text" id="roadmap-progress-text">0 / 0冊 読破</p>
+    </div>
+    <div id="roadmap-stages"></div>
   </section>
 
   <footer class="site-footer">
@@ -591,6 +764,126 @@
     }
   ];
 
+  var MOODS = [
+    {
+      id: "laugh",
+      label: "笑いたい時",
+      sub: "くすっと、腹を抱えて",
+      books: [
+        { title: "プリズンホテル", note: "ヤクザ御用達ホテルの人間喜劇", anchor: "prison-hotel" },
+        { title: "椿山課長の七日間", note: "美女になった課長のドタバタ", anchor: "tsubakiyama" },
+        { title: "王妃の館", note: "パリの高級ホテルの予約大騒動", anchor: "ohinoyakata" },
+        { title: "きんぴか", note: "元やくざ3人組の痛快活劇" },
+        { title: "大名倒産", note: "借金だらけの大名家を立て直す奮闘記" }
+      ],
+      drink: { name: "クリームソーダ", note: "くすっと笑った拍子に、炭酸がはじけるくらいがちょうどいい。" },
+      place: { name: "昭和レトロな喫茶店の窓際ボックス席", note: "賑やかな音を聞きながら、気楽に読み進めたい一冊だから。" }
+    },
+    {
+      id: "cry",
+      label: "泣きたい時",
+      sub: "誰かのやさしさに触れる",
+      books: [
+        { title: "母の待つ里", note: "会ったこともない「母」が待つ雪の里", anchor: "haha-no-matsu-sato" },
+        { title: "鉄道員（ぽっぽや）", note: "廃線間近の駅を守り続けた男の物語" },
+        { title: "地下鉄に乗って", note: "父の若き日をたどる不思議な旅" },
+        { title: "帰郷", note: "戦争が引き裂いた家族の記憶" },
+        { title: "おもかげ", note: "意識の淵でよみがえる、懐かしい人々" }
+      ],
+      drink: { name: "ホットミルクティー", note: "優しい味に、こわばった気持ちがほどけていく。" },
+      place: { name: "夕暮れの窓辺、人の少ないカフェの隅", note: "涙が出ても、気づかれずにいられる場所で。" }
+    },
+    {
+      id: "moved",
+      label: "感動したい時",
+      sub: "背筋が伸びるような読後感",
+      books: [
+        { title: "壬生義士伝", note: "新選組・吉村貫一郎の生きざま" },
+        { title: "一路", note: "初めての大役に挑む若き武士の道中" },
+        { title: "五郎治殿御始末", note: "時代の変わり目を生きた武士たちの矜持" },
+        { title: "お腹召しませ", note: "幕末の侍たちのままならない意地" },
+        { title: "終わらざる夏", note: "終戦間際、召集された男たちの記録" }
+      ],
+      drink: { name: "深煎りのブラックコーヒー", note: "姿勢を正して味わいたい一杯と、一冊。" },
+      place: { name: "本棚に囲まれたブックカフェ", note: "物語の余韻に、そのまま浸っていられる場所。" }
+    },
+    {
+      id: "history",
+      label: "歴史をがっつり",
+      sub: "大河小説にどっぷり浸る",
+      books: [
+        { title: "蒼穹の昴", note: "西太后の時代、宦官となった少年の物語" },
+        { title: "珍妃の井戸", note: "紫禁城で起きた王妃暗殺の謎" },
+        { title: "中原の虹", note: "馬賊から将軍へ、張作霖の生涯" },
+        { title: "マンチュリアン・リポート", note: "満州事変の真相に迫る" },
+        { title: "天子蒙塵", note: "蒼穹の昴シリーズ、激動の完結編" }
+      ],
+      drink: { name: "熱い緑茶、あるいはロックのウイスキー", note: "長丁場の大河小説には、じっくり派の一杯を。" },
+      place: { name: "和室のある喫茶店、または静かな自宅の書斎", note: "何百ページも一気に読み進められる、腰を据えた場所で。" }
+    }
+  ];
+
+  var ROADMAP_STAGES = [
+    {
+      title: "第一の道しるべ ─ まずはここから",
+      desc: "浅田次郎ワールドの入口。読みやすく、後を引く3冊。",
+      books: [
+        { title: "鉄道員（ぽっぽや）", note: "直木賞受賞。まず読むならこの一冊から。" },
+        { title: "地下鉄に乗って", note: "デビュー間もない頃の代表作。" },
+        { title: "プリズンホテル（夏）", note: "笑いと涙の連作、その第一巻。" }
+      ]
+    },
+    {
+      title: "第二の道しるべ ─ 笑いと涙の人情もの",
+      desc: "気分で選ぶ「笑いたい時」「泣きたい時」の主戦力。",
+      books: [
+        { title: "プリズンホテル（秋・冬・春）", note: "残り3巻を読み切る。" },
+        { title: "椿山課長の七日間", note: "美女になった課長の七日間。" },
+        { title: "王妃の館", note: "パリを舞台にした群像喜劇。" },
+        { title: "天国までの100マイル", note: "娘を救うため父が走る、ロードノベル。" },
+        { title: "憑神", note: "貧乏神に取り憑かれた侍のコメディ。" }
+      ]
+    },
+    {
+      title: "第三の道しるべ ─ 幕末・維新を歩く",
+      desc: "武士の矜持と時代の転換を描いた重厚な連作。",
+      books: [
+        { title: "壬生義士伝", note: "浅田次郎、時代小説の金字塔。" },
+        { title: "輪違屋糸里", note: "新選組と島原の女たちの物語。" },
+        { title: "一路", note: "参勤交代を任された若者の奮闘記。" },
+        { title: "五郎治殿御始末", note: "維新を生きた武士たちの短編集。" },
+        { title: "お腹召しませ", note: "幕末武士のままならない意地。" },
+        { title: "流人道中記", note: "江戸から続く、罪人と侍の道中記。" }
+      ]
+    },
+    {
+      title: "第四の道しるべ ─ 中国近代史の大河へ",
+      desc: "蒼穹の昴シリーズ、全5部作。",
+      books: [
+        { title: "蒼穹の昴", note: "シリーズの起点。宦官・春児の物語。" },
+        { title: "珍妃の井戸", note: "紫禁城の謎めいた事件を追う。" },
+        { title: "中原の虹", note: "馬賊上がりの英雄・張作霖を描く。" },
+        { title: "マンチュリアン・リポート", note: "満州事変の裏側に迫る一冊。" },
+        { title: "天子蒙塵", note: "シリーズ完結編。時代は日中戦争へ。" }
+      ]
+    },
+    {
+      title: "第五の道しるべ ─ 近年の傑作、そして仕上げ",
+      desc: "ここまで来たら、もう立派な浅田次郎読み。",
+      books: [
+        { title: "終わらざる夏", note: "終戦間際の千島列島を舞台に。" },
+        { title: "帰郷", note: "戦争が引き裂いた家族の記憶。" },
+        { title: "おもかげ", note: "意識の淵でよみがえる懐かしい人々。" },
+        { title: "母の待つ里", note: "見知らぬ「母」が待つ、望郷の物語。" },
+        { title: "大名倒産", note: "借金まみれの大名家の再建劇。" },
+        { title: "天切り松 闇がたり", note: "義賊一家の痛快な人情活劇。" },
+        { title: "きんぴか", note: "元やくざ3人組のコメディ活劇。" },
+        { title: "日輪の遺産", note: "終戦直前、幻の財宝を巡る物語。" },
+        { title: "ハッピー・リタイアメント", note: "定年後の第二の人生を描く一作。" }
+      ]
+    }
+  ];
+
   var audioCtx = null;
   function getAudioCtx() {
     var AC = window.AudioContext || window.webkitAudioContext;
@@ -649,6 +942,7 @@
   BOOKS.forEach(function (book) {
     var card = document.createElement("article");
     card.className = "room-card";
+    card.id = "room-" + book.id;
 
     var optionsHtml = POSITIONS.map(function (p) { return '<option value="' + p + '">' + p + "</option>"; }).join("");
 
@@ -727,6 +1021,105 @@
       playCheckinPing();
     });
   });
+
+  var moodButtons = document.getElementById("mood-buttons");
+  var moodResult = document.getElementById("mood-result");
+
+  function renderMoodResult(mood) {
+    var booksHtml = mood.books.map(function (b) {
+      var titleHtml = b.anchor ? '<a href="#room-' + b.anchor + '">' + b.title + "</a>" : b.title;
+      return '<li><span class="mood-book-title">' + titleHtml + '</span><span class="mood-book-note">' + b.note + "</span></li>";
+    }).join("");
+    moodResult.innerHTML =
+      '<div><h3 class="mood-result-title">' + mood.label + 'におすすめの本</h3><ul class="mood-book-list">' + booksHtml + "</ul></div>" +
+      '<div class="mood-pairing">' +
+      '  <div class="mood-pairing-card"><span class="mood-pairing-label">お供の一杯</span><p class="mood-pairing-value">' + mood.drink.name + '</p><p class="mood-pairing-note">' + mood.drink.note + "</p></div>" +
+      '  <div class="mood-pairing-card"><span class="mood-pairing-label">読む場所</span><p class="mood-pairing-value">' + mood.place.name + '</p><p class="mood-pairing-note">' + mood.place.note + "</p></div>" +
+      "</div>";
+    moodResult.hidden = false;
+  }
+
+  MOODS.forEach(function (mood) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "mood-button";
+    btn.setAttribute("aria-pressed", "false");
+    btn.innerHTML = '<span class="mood-button-title">' + mood.label + '</span><span class="mood-button-sub">' + mood.sub + "</span>";
+    btn.addEventListener("click", function () {
+      Array.prototype.forEach.call(moodButtons.children, function (b) { b.setAttribute("aria-pressed", "false"); });
+      btn.setAttribute("aria-pressed", "true");
+      renderMoodResult(mood);
+      playCheckinPing();
+    });
+    moodButtons.appendChild(btn);
+  });
+
+  var ROADMAP_KEY = "asada-bookclub-roadmap-v1";
+  function loadRoadmapState() {
+    try {
+      var raw = window.localStorage.getItem(ROADMAP_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) { return {}; }
+  }
+  function saveRoadmapState(s) {
+    try { window.localStorage.setItem(ROADMAP_KEY, JSON.stringify(s)); } catch (e) {}
+  }
+
+  var roadmapState = loadRoadmapState();
+  var roadmapStagesEl = document.getElementById("roadmap-stages");
+  var roadmapProgressBar = document.getElementById("roadmap-progress-bar");
+  var roadmapProgressText = document.getElementById("roadmap-progress-text");
+  var TOTAL_BOOKS = ROADMAP_STAGES.reduce(function (sum, s) { return sum + s.books.length; }, 0);
+
+  function updateRoadmapProgress() {
+    var readCount = Object.keys(roadmapState).filter(function (k) { return roadmapState[k]; }).length;
+    var pct = TOTAL_BOOKS ? Math.round((readCount / TOTAL_BOOKS) * 100) : 0;
+    roadmapProgressBar.style.width = pct + "%";
+    roadmapProgressText.textContent = readCount + " / " + TOTAL_BOOKS + "冊 読破（" + pct + "%）";
+  }
+
+  ROADMAP_STAGES.forEach(function (stage, stageIdx) {
+    var stageEl = document.createElement("div");
+    stageEl.className = "roadmap-stage";
+    var itemsHtml = stage.books.map(function (book) {
+      var isRead = !!roadmapState[book.title];
+      var inputId = "roadmap-" + stageIdx + "-" + book.title.replace(/[^\w一-龠ぁ-んァ-ン]/g, "");
+      return '<li class="roadmap-item' + (isRead ? " is-read" : "") + '" data-title="' + book.title.replace(/"/g, "&quot;") + '">' +
+        '<input type="checkbox" id="' + inputId + '"' + (isRead ? " checked" : "") + ">" +
+        '<label for="' + inputId + '"><span class="roadmap-item-title">' + book.title + '</span><span class="roadmap-item-note">' + book.note + "</span></label>" +
+        "</li>";
+    }).join("");
+    stageEl.innerHTML =
+      '<div class="roadmap-stage-header">' +
+      '  <h3 class="roadmap-stage-title"><span class="roadmap-stage-no">' + (stageIdx + 1) + "</span>" + stage.title + "</h3>" +
+      '  <span class="roadmap-stage-count" data-stage-count></span>' +
+      "</div>" +
+      '<p class="roadmap-stage-desc">' + stage.desc + "</p>" +
+      '<ul class="roadmap-list">' + itemsHtml + "</ul>";
+    roadmapStagesEl.appendChild(stageEl);
+
+    var stageCountEl = stageEl.querySelector("[data-stage-count]");
+    function updateStageCount() {
+      var readInStage = stage.books.filter(function (b) { return roadmapState[b.title]; }).length;
+      stageCountEl.textContent = readInStage + " / " + stage.books.length + "冊";
+    }
+    updateStageCount();
+
+    Array.prototype.forEach.call(stageEl.querySelectorAll(".roadmap-item input[type=checkbox]"), function (input) {
+      input.addEventListener("change", function () {
+        var li = input.closest(".roadmap-item");
+        var title = li.getAttribute("data-title");
+        roadmapState[title] = input.checked;
+        li.classList.toggle("is-read", input.checked);
+        saveRoadmapState(roadmapState);
+        updateStageCount();
+        updateRoadmapProgress();
+        if (input.checked) playCheckinPing();
+      });
+    });
+  });
+
+  updateRoadmapProgress();
 })();
 </script>
 </body>
