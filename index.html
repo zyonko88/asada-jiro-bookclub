@@ -419,6 +419,16 @@
     font-size: 0.95rem;
     color: var(--accent-strong);
   }
+  .footer-links {
+    display: flex;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+  }
+  .footer-links a {
+    color: var(--accent-strong);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
 
   @media (prefers-reduced-motion: reduce) {
     .bar-fill, .map-toggle { transition: none; }
@@ -482,6 +492,11 @@
 
   <footer class="site-footer">
     <p>※これはアプリのプロトタイプです。投稿はこの端末のブラウザ内にのみ保存され、他の方とは共有されません。</p>
+    <p class="footer-links">
+      浅田次郎さんのプロフィールは公式サイトでご覧いただけます：
+      <a href="https://www.shinchosha.co.jp/writer/627/" target="_blank" rel="noopener">新潮社</a>
+      <a href="https://www.shueisha.co.jp/books/search/search.html?titleauthor=%E6%B5%85%E7%94%B0+%E6%AC%A1%E9%83%8E" target="_blank" rel="noopener">集英社</a>
+    </p>
     <p class="footer-wish">この小さな読書会が、いつか浅田次郎さんの目に留まりますように。</p>
   </footer>
 </div>
