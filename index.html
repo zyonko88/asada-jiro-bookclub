@@ -219,7 +219,14 @@
   .mood-book-list .mood-book-note { color: var(--text-muted); font-size: 0.84rem; }
 
   .mood-pairing { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
-  .mood-pairing-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.1rem; }
+  .mood-pairing-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.1rem; overflow: hidden; }
+  .mood-pairing-photo {
+    display: block;
+    width: calc(100% + 2.2rem);
+    margin: -1rem -1.1rem 0.8rem;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
   .mood-pairing-label { display: block; font-size: 0.68rem; letter-spacing: 0.12em; color: var(--accent-strong); margin-bottom: 0.35rem; }
   .mood-pairing-value {
     font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
@@ -776,7 +783,7 @@
         { title: "きんぴか", note: "元やくざ3人組の痛快活劇" },
         { title: "大名倒産", note: "借金だらけの大名家を立て直す奮闘記" }
       ],
-      drink: { name: "クリームソーダ", note: "くすっと笑った拍子に、炭酸がはじけるくらいがちょうどいい。" },
+      drink: { name: "クリームソーダ", note: "くすっと笑った拍子に、炭酸がはじけるくらいがちょうどいい。", photo: "images/cream-soda.jpg" },
       place: { name: "昭和レトロな喫茶店の窓際ボックス席", note: "賑やかな音を聞きながら、気楽に読み進めたい一冊だから。" }
     },
     {
@@ -805,7 +812,7 @@
         { title: "終わらざる夏", note: "終戦間際、召集された男たちの記録" }
       ],
       drink: { name: "深煎りのブラックコーヒー", note: "姿勢を正して味わいたい一杯と、一冊。" },
-      place: { name: "本棚に囲まれたブックカフェ", note: "物語の余韻に、そのまま浸っていられる場所。" }
+      place: { name: "本棚に囲まれたブックカフェ", note: "物語の余韻に、そのまま浸っていられる場所。", photo: "images/coffee-book.jpg" }
     },
     {
       id: "history",
@@ -1030,11 +1037,13 @@
       var titleHtml = b.anchor ? '<a href="#room-' + b.anchor + '">' + b.title + "</a>" : b.title;
       return '<li><span class="mood-book-title">' + titleHtml + '</span><span class="mood-book-note">' + b.note + "</span></li>";
     }).join("");
+    var drinkPhoto = mood.drink.photo ? '<img class="mood-pairing-photo" src="' + mood.drink.photo + '" alt="' + mood.drink.name + '" loading="lazy">' : "";
+    var placePhoto = mood.place.photo ? '<img class="mood-pairing-photo" src="' + mood.place.photo + '" alt="' + mood.place.name + '" loading="lazy">' : "";
     moodResult.innerHTML =
       '<div><h3 class="mood-result-title">' + mood.label + 'におすすめの本</h3><ul class="mood-book-list">' + booksHtml + "</ul></div>" +
       '<div class="mood-pairing">' +
-      '  <div class="mood-pairing-card"><span class="mood-pairing-label">お供の一杯</span><p class="mood-pairing-value">' + mood.drink.name + '</p><p class="mood-pairing-note">' + mood.drink.note + "</p></div>" +
-      '  <div class="mood-pairing-card"><span class="mood-pairing-label">読む場所</span><p class="mood-pairing-value">' + mood.place.name + '</p><p class="mood-pairing-note">' + mood.place.note + "</p></div>" +
+      '  <div class="mood-pairing-card">' + drinkPhoto + '<span class="mood-pairing-label">お供の一杯</span><p class="mood-pairing-value">' + mood.drink.name + '</p><p class="mood-pairing-note">' + mood.drink.note + "</p></div>" +
+      '  <div class="mood-pairing-card">' + placePhoto + '<span class="mood-pairing-label">読む場所</span><p class="mood-pairing-value">' + mood.place.name + '</p><p class="mood-pairing-note">' + mood.place.note + "</p></div>" +
       "</div>";
     moodResult.hidden = false;
   }
