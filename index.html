@@ -586,6 +586,36 @@
   .roadmap-item.is-read { opacity: 0.6; }
   .roadmap-item.is-read .roadmap-item-title { text-decoration: line-through; text-decoration-color: var(--accent); }
 
+  .board-teaser {
+    max-width: 1040px;
+    margin: 4rem auto 0;
+    padding: 0 1.5rem;
+  }
+  .board-teaser-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.4rem;
+    flex-wrap: wrap;
+  }
+  .board-teaser-card h2 { font-size: 1.25rem; margin: 0 0 0.5rem; }
+  .board-teaser-card p { color: var(--text-muted); font-size: 0.88rem; margin: 0; max-width: 52ch; }
+  .board-teaser-link {
+    flex-shrink: 0;
+    background: var(--accent-strong);
+    color: var(--bg-elevated);
+    text-decoration: none;
+    font-size: 0.88rem;
+    padding: 0.6rem 1.3rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .board-teaser-link:hover { opacity: 0.9; }
+
   .site-footer {
     max-width: 880px;
     margin: 4rem auto 0;
@@ -694,6 +724,16 @@
       <p class="roadmap-progress-text" id="roadmap-progress-text">0 / 0冊 読破</p>
     </div>
     <div id="roadmap-stages"></div>
+  </section>
+
+  <section class="board-teaser" aria-label="掲示板への案内">
+    <div class="board-teaser-card">
+      <div>
+        <h2>参加者どうしの掲示板</h2>
+        <p>好きな場面やおすすめの一冊を、読書会のみんなと語り合いませんか。GitHubアカウントでログインすると投稿できます（閲覧は誰でも自由です）。</p>
+      </div>
+      <a class="board-teaser-link" href="board.html">掲示板を見る</a>
+    </div>
   </section>
 
   <footer class="site-footer">
