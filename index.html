@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>浅田次郎読書会</title>
+<style>
+  :root {
+    --indigo-900: #14213D;
+    --indigo-800: #1D2E52;
+    --indigo-700: #2A4066;
+    --brass: #A97C24;
+    --brass-light: #D8B36B;
+    --ivory: #F1ECDD;
+    --ivory-2: #E7DEC5;
+    --ink: #1C1A16;
+    --wine: #7A3042;
+
+    --bg: var(--ivory);
+    --bg-elevated: #FFFFFF;
+    --panel: #FBF8F0;
+    --text: var(--ink);
+    --text-muted: #6B6455;
+    --accent: var(--brass);
+    --accent-strong: #86611C;
+    --border: rgba(28, 26, 22, 0.14);
+    --ring-hole: #d9d2bd;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: var(--indigo-900);
+      --bg-elevated: var(--indigo-800);
+      --panel: var(--indigo-700);
+      --text: var(--ivory);
+      --text-muted: #B7AF9B;
+      --accent: var(--brass-light);
+      --accent-strong: var(--brass-light);
+      --border: rgba(241, 236, 221, 0.16);
+      --ring-hole: #23385f;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: var(--indigo-900);
+    --bg-elevated: var(--indigo-800);
+    --panel: var(--indigo-700);
+    --text: var(--ivory);
+    --text-muted: #B7AF9B;
+    --accent: var(--brass-light);
+    --accent-strong: var(--brass-light);
+    --border: rgba(241, 236, 221, 0.16);
+    --ring-hole: #23385f;
+  }
+  :root[data-theme="light"] {
+    --bg: var(--ivory);
+    --bg-elevated: #FFFFFF;
+    --panel: #FBF8F0;
+    --text: var(--ink);
+    --text-muted: #6B6455;
+    --accent: var(--brass);
+    --accent-strong: #86611C;
+    --border: rgba(28, 26, 22, 0.14);
+    --ring-hole: #d9d2bd;
+  }
+
+  * { box-sizing: border-box; }
+
+  .page {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", "Meiryo", sans-serif;
+    line-height: 1.8;
+    padding: 0 0 4rem;
+    min-height: 100%;
+  }
+
+  h1, h2, h3, .logo-text, .room-title {
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+    text-wrap: balance;
+  }
+
+  a { color: inherit; }
+
+  .brass-rule {
+    height: 4px;
+    background: linear-gradient(90deg, transparent, var(--accent) 20%, var(--accent) 80%, transparent);
+    opacity: 0.85;
+  }
+
+  .site-header {
+    padding: 1.6rem 1.5rem 0.4rem;
+  }
+  .header-inner {
+    max-width: 880px;
+    margin: 0 auto;
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+    padding-top: 1.2rem;
+  }
+  .logo { display: flex; align-items: center; gap: 0.6rem; }
+  .logo-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.3rem;
+    height: 2.3rem;
+    border-radius: 50%;
+    border: 1.5px solid var(--accent);
+    color: var(--accent-strong);
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+  }
+  .logo-text {
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+  .tagline {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    margin: 0;
+  }
+
+  .hero {
+    max-width: 880px;
+    margin: 3.2rem auto 3.6rem;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2.4rem;
+    flex-wrap: wrap-reverse;
+  }
+  .hero-text { flex: 1 1 340px; }
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-strong);
+    margin: 0 0 0.9rem;
+  }
+  .hero-title {
+    font-size: clamp(1.9rem, 4.2vw, 2.9rem);
+    line-height: 1.5;
+    font-weight: 600;
+    margin: 0 0 1.1rem;
+  }
+  .hero-lede {
+    max-width: 46ch;
+    color: var(--text-muted);
+    font-size: 1.02rem;
+    margin: 0;
+  }
+  .hero-emblem {
+    width: clamp(120px, 18vw, 180px);
+    flex: 0 0 auto;
+    color: var(--accent);
+  }
+
+  .rooms {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  .rooms-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1rem;
+    margin-bottom: 2.2rem;
+  }
+  .rooms-heading h2 {
+    font-size: 1.5rem;
+    margin: 0;
+  }
+  .rooms-heading p {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    margin: 0;
+  }
+
+  .room-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.6rem;
+  }
+
+  .room-card {
+    position: relative;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  }
+  .room-card::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 1.6rem;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 3px solid var(--accent);
+    background: var(--ring-hole);
+    z-index: 2;
+  }
+
+  .cover-art {
+    display: block;
+    width: 100%;
+    line-height: 0;
+  }
+  .cover-art svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .room-body {
+    padding: 1.3rem 1.5rem 1.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .room-plaque {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .room-no {
+    font-size: 0.74rem;
+    letter-spacing: 0.1em;
+    color: var(--accent-strong);
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    padding: 0.2rem 0.7rem;
+  }
+
+  .room-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0;
+  }
+  .room-hook {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin: 0;
+    min-height: 3.6em;
+  }
+  .room-synopsis-label {
+    display: block;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    color: var(--accent-strong);
+    margin-bottom: 0.3rem;
+  }
+  .room-synopsis {
+    font-size: 0.85rem;
+    line-height: 1.75;
+    color: var(--text-muted);
+    margin: -0.3rem 0 0;
+  }
+
+  .map-toggle {
+    align-self: flex-start;
+    background: none;
+    border: 1px solid var(--accent);
+    color: var(--accent-strong);
+    font: inherit;
+    font-size: 0.85rem;
+    letter-spacing: 0.03em;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .map-toggle:hover { background: var(--accent); color: var(--bg-elevated); }
+  .map-toggle:focus-visible,
+  button:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--accent-strong);
+    outline-offset: 2px;
+  }
+  .map-toggle[aria-expanded="true"] { background: var(--accent); color: var(--bg-elevated); }
+
+  .map-panel {
+    border-top: 1px dashed var(--border);
+    padding-top: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+  .map-panel[hidden] { display: none; }
+
+  .chart {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: end;
+    gap: 0.6rem;
+    height: 100px;
+    background: var(--panel);
+    border-radius: 6px;
+    padding: 0.8rem 0.8rem 0;
+  }
+  .bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+    gap: 0.3rem;
+  }
+  .bar-count {
+    font-variant-numeric: tabular-nums;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+  .bar-fill {
+    width: 60%;
+    background: linear-gradient(180deg, var(--brass-light), var(--accent));
+    border-radius: 3px 3px 0 0;
+    transition: height 0.4s ease;
+    min-height: 3px;
+  }
+  .chart-labels {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.6rem;
+    text-align: center;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin-top: -0.6rem;
+  }
+
+  .guest-form {
+    display: grid;
+    gap: 0.7rem;
+  }
+  .guest-form label {
+    display: grid;
+    gap: 0.3rem;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+  .guest-form select,
+  .guest-form textarea,
+  .guest-form input {
+    font: inherit;
+    font-size: 0.9rem;
+    color: var(--text);
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.55rem 0.65rem;
+    resize: vertical;
+  }
+  .guest-form textarea { min-height: 3.4em; }
+  .guest-submit {
+    justify-self: start;
+    background: var(--accent-strong);
+    color: var(--bg-elevated);
+    border: none;
+    font: inherit;
+    font-size: 0.88rem;
+    padding: 0.55rem 1.2rem;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .guest-submit:hover { opacity: 0.9; }
+
+  .guest-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    max-height: 220px;
+    overflow-y: auto;
+  }
+  .guest-list li {
+    border-left: 2px solid var(--accent);
+    padding: 0.3rem 0 0.3rem 0.7rem;
+    font-size: 0.85rem;
+  }
+  .guest-list .g-meta {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-top: 0.15rem;
+  }
+
+  .site-footer {
+    max-width: 880px;
+    margin: 4rem auto 0;
+    padding: 1.6rem 1.5rem 0;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .footer-wish {
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+    font-size: 0.95rem;
+    color: var(--accent-strong);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bar-fill, .map-toggle { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="brass-rule"></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-mark">宿</span>
+        <span class="logo-text">浅田次郎読書会</span>
+      </div>
+      <p class="tagline">同好の会 ─ 笑って、泣いて、語り合う</p>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <p class="hero-eyebrow">Reading Circle for Jiro Asada Fans</p>
+      <h1 class="hero-title">涙と笑いは、<br>同じページに宿る。</h1>
+      <p class="hero-lede">好きな一節を持ち寄り、どの場面で涙し、どの場面で笑ったかを語り合う小さな読書会です。まずは4つの客室からはじめます。</p>
+    </div>
+    <svg viewBox="0 0 200 170" class="hero-emblem" aria-hidden="true">
+      <rect x="14" y="18" width="132" height="132" rx="2" fill="var(--bg-elevated)" stroke="currentColor" stroke-width="2"/>
+      <g stroke="currentColor" stroke-width="1" opacity="0.35">
+        <line x1="36" y1="18" x2="36" y2="150"/>
+        <line x1="58" y1="18" x2="58" y2="150"/>
+        <line x1="80" y1="18" x2="80" y2="150"/>
+        <line x1="102" y1="18" x2="102" y2="150"/>
+        <line x1="124" y1="18" x2="124" y2="150"/>
+        <line x1="14" y1="40" x2="146" y2="40"/>
+        <line x1="14" y1="62" x2="146" y2="62"/>
+        <line x1="14" y1="84" x2="146" y2="84"/>
+        <line x1="14" y1="106" x2="146" y2="106"/>
+        <line x1="14" y1="128" x2="146" y2="128"/>
+      </g>
+      <g fill="currentColor" opacity="0.55">
+        <circle cx="47" cy="51" r="3"/>
+        <circle cx="69" cy="51" r="3"/>
+        <circle cx="47" cy="73" r="3"/>
+      </g>
+      <path d="M120 10 L136 10 L136 60 L128 50 L120 60 Z" fill="var(--wine)"/>
+      <g transform="rotate(40 100 120)">
+        <rect x="60" y="112" width="90" height="14" rx="7" fill="currentColor"/>
+        <path d="M150 112 L168 119 L150 126 Z" fill="currentColor"/>
+        <rect x="66" y="115" width="18" height="8" fill="var(--bg-elevated)" opacity="0.5"/>
+      </g>
+    </svg>
+  </section>
+
+  <section class="rooms" aria-label="収録作品">
+    <div class="rooms-heading">
+      <h2>客室キー</h2>
+      <p>扉を開けると、その本の「泣き所マップ」と宿泊者の声が見られます。</p>
+    </div>
+    <div class="room-grid" id="room-grid"></div>
+  </section>
+
+  <footer class="site-footer">
+    <p>※これはアプリのプロトタイプです。投稿はこの端末のブラウザ内にのみ保存され、他の方とは共有されません。</p>
+    <p class="footer-wish">この小さな読書会が、いつか浅田次郎さんの目に留まりますように。</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var COVERS = {
+    prisonHotel:
+      '<svg viewBox="0 0 240 300" class="cover-art" role="img" aria-label="紅色の地に白い花枝、プリズンホテルのイメージアート"><rect width="240" height="300" fill="#8B2A2E"/>' +
+      '<path d="M22 262 C58 224 42 186 88 154 C116 134 108 96 148 62" fill="none" stroke="#F4ECD8" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M88 154 C99 143 114 141 124 151" fill="none" stroke="#F4ECD8" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<path d="M58 204 C68 194 83 192 93 202" fill="none" stroke="#F4ECD8" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<path d="M40 236 C48 228 60 227 67 235" fill="none" stroke="#F4ECD8" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<g fill="#F4ECD8"><circle cx="148" cy="62" r="7"/><circle cx="124" cy="151" r="5.5"/><circle cx="93" cy="202" r="5.5"/><circle cx="67" cy="235" r="5"/></g>' +
+      '<g fill="#D98A3D"><circle cx="148" cy="62" r="2.2"/><circle cx="124" cy="151" r="1.8"/><circle cx="93" cy="202" r="1.8"/></g></svg>',
+    tsubakiyama:
+      '<svg viewBox="0 0 240 300" class="cover-art" role="img" aria-label="生成り色の地に黒いスーツの人影と炎、椿山課長の七日間のイメージアート"><rect width="240" height="300" fill="#EFE6D0"/>' +
+      '<path d="M172 246 C150 204 192 176 165 132 C144 100 176 68 158 34" fill="none" stroke="#C7473B" stroke-width="11" stroke-linecap="round" opacity="0.85"/>' +
+      '<circle cx="92" cy="92" r="32" fill="#2B2723"/>' +
+      '<path d="M60 134 C60 112 124 112 124 134 L136 236 L48 236 Z" fill="#2B2723"/>' +
+      '<rect x="85" y="122" width="14" height="28" fill="#3B6EA5"/>' +
+      '<g fill="#E07A2E"><path d="M36 198 q7 -18 -2 -29 q11 4 11 22 q0 11 -9 7z"/><path d="M198 88 q7 -18 -2 -29 q11 4 11 22 q0 11 -9 7z"/><path d="M56 258 q7 -18 -2 -29 q11 4 11 22 q0 11 -9 7z"/></g></svg>',
+    ohinoyakata:
+      '<svg viewBox="0 0 240 300" class="cover-art" role="img" aria-label="生成り色の地に赤い屋根と青い扉の館、王妃の館のイメージアート"><rect width="240" height="300" fill="#F1E4C6"/>' +
+      '<rect x="30" y="72" width="180" height="166" fill="#FBF6E8" stroke="#C99A4B" stroke-width="2"/>' +
+      '<path d="M30 72 L120 30 L210 72 Z" fill="#B5432E"/>' +
+      '<rect x="100" y="172" width="40" height="66" fill="#3B6EA5"/>' +
+      '<path d="M100 172 Q120 150 140 172" fill="none" stroke="#3B6EA5" stroke-width="3"/>' +
+      '<g fill="#B5432E"><rect x="56" y="112" width="20" height="24"/><rect x="164" y="112" width="20" height="24"/></g>' +
+      '<g fill="#7A9C5C"><circle cx="50" cy="228" r="11"/><circle cx="190" cy="228" r="11"/></g>' +
+      '<g fill="#B5432E"><circle cx="50" cy="220" r="3"/><circle cx="190" cy="220" r="3"/></g></svg>',
+    hahanomatsusato:
+      '<svg viewBox="0 0 240 300" class="cover-art" role="img" aria-label="雪の里を独り歩く後ろ姿、母の待つ里のイメージアート"><rect width="240" height="300" fill="#E9EFEE"/>' +
+      '<path d="M0 150 L60 96 L120 150 L170 108 L240 150 L240 300 L0 300 Z" fill="#C3CDCC"/>' +
+      '<g fill="#3B5240"><path d="M28 176 L44 132 L60 176 Z"/><path d="M46 190 L62 146 L78 190 Z"/><path d="M180 182 L196 140 L212 182 Z"/><path d="M198 196 L214 154 L230 196 Z"/></g>' +
+      '<path d="M56 128 L96 100 L136 128 L136 158 L56 158 Z" fill="#EFE7D6" stroke="#8B7B63" stroke-width="2"/>' +
+      '<path d="M48 128 L96 92 L144 128 Z" fill="#8B7B63"/>' +
+      '<path d="M20 300 C 40 220 70 200 96 190 C 130 178 150 210 130 260 C 118 288 90 300 60 300 Z" fill="#FBFBFA"/>' +
+      '<g><rect x="106" y="196" width="26" height="70" rx="7" fill="#C9B79C"/><circle cx="119" cy="186" r="12" fill="#D8CBB2"/><rect x="100" y="212" width="8" height="34" rx="4" fill="#C9B79C"/><rect x="130" y="212" width="8" height="34" rx="4" fill="#C9B79C"/></g></svg>'
+  };
+
+  var POSITIONS = ["序盤", "中盤前半", "中盤後半", "終盤"];
+
+  var BOOKS = [
+    {
+      id: "prison-hotel",
+      roomNo: "第一号室",
+      cover: COVERS.prisonHotel,
+      title: "プリズンホテル",
+      hook: "強面の紳士たちと物書きが同じ屋根の下で鉢合わせる、箱根の一夜。",
+      synopsis: "極道小説で名を上げた作家・木戸孝之介が、親分の法要に招かれて訪れた箱根の温泉ホテル。そこは訳あり客ばかりを迎える、任侠団体御用達の一風変わった宿だった。強面の客と気のいい従業員たちが繰り広げる、夏から始まる笑いと涙の連作長編。",
+      counts: [2, 5, 7, 15],
+      seedGuests: [
+        { position: "終盤", comment: "厳しいはずの人たちの不器用な優しさに、最後は笑いながら泣いた。", nickname: "行灯" }
+      ]
+    },
+    {
+      id: "tsubakiyama",
+      roomNo: "第二号室",
+      cover: COVERS.tsubakiyama,
+      title: "椿山課長の七日間",
+      hook: "急死した課長が、なぜか美女の姿で会社に舞い戻る七日間。",
+      synopsis: "働き盛りの46歳で急死した商社課長・椿山和昭。あの世の裁きの末、現世に戻れることになるが、なぜかその姿は絶世の美女に。残された家族や会社への想いを果たすため、彼は正体を隠したまま、たった数日の「生」をやり直す。",
+      counts: [3, 8, 6, 18],
+      seedGuests: [
+        { position: "終盤", comment: "残していく家族への言葉に、電車の中で困った。", nickname: "夜行" }
+      ]
+    },
+    {
+      id: "ohinoyakata",
+      roomNo: "第三号室",
+      cover: COVERS.ohinoyakata,
+      title: "王妃の館",
+      hook: "パリの最高級ホテルに巻き起こる、日本人一家の予約トラブル騒動記。",
+      synopsis: "パリの老舗高級ホテル「王妃の館」を舞台に、格安ツアーの手違いから同じ部屋がダブルブッキングされる大騒動。取材で訪れた作家や癖の強い旅行者たちが巻き込まれる、笑いの絶えないパリ滞在記。",
+      counts: [4, 10, 9, 12],
+      seedGuests: [
+        { position: "中盤後半", comment: "騒動が積み重なるほど笑えて、読む手が止まらなかった。", nickname: "栞子" }
+      ]
+    },
+    {
+      id: "haha-no-matsu-sato",
+      roomNo: "第四号室",
+      cover: COVERS.hahanomatsusato,
+      title: "母の待つ里",
+      hook: "会ったこともない「母」からの手紙に導かれ、初老の男たちが雪深い里をたずねる、不思議な望郷の物語。",
+      synopsis: "身寄りも故郷も持たない初老の男女三人のもとに、会ったこともない「母」からの招待状が届く。導かれるように雪深い東北の里を訪ねた彼らを、温かく迎えてくれた老母。その正体を知らぬまま、望郷の物語が静かに動き出す。",
+      counts: [3, 6, 8, 20],
+      seedGuests: [
+        { position: "終盤", comment: "誰にも母がいた、というただそれだけのことに胸を突かれた。", nickname: "雪径" }
+      ]
+    }
+  ];
+
+  var audioCtx = null;
+  function getAudioCtx() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  }
+  function playTone(ctx, freq, startOffset, duration, peak) {
+    var osc = ctx.createOscillator();
+    var gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.value = freq;
+    var start = ctx.currentTime + startOffset;
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.exponentialRampToValueAtTime(peak, start + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(start);
+    osc.stop(start + duration);
+  }
+  function playRoomBell() {
+    var ctx = getAudioCtx();
+    if (!ctx) return;
+    playTone(ctx, 880, 0, 0.9, 0.16);
+    playTone(ctx, 1108.73, 0.1, 0.85, 0.13);
+  }
+  function playCheckinPing() {
+    var ctx = getAudioCtx();
+    if (!ctx) return;
+    playTone(ctx, 987.77, 0, 0.45, 0.14);
+  }
+
+  var STORAGE_KEY = "asada-bookclub-guestbook-v1";
+
+  function loadState() {
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) { return {}; }
+  }
+  function saveState(state) {
+    try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  var state = loadState();
+  BOOKS.forEach(function (book) {
+    if (!state[book.id]) {
+      state[book.id] = { counts: book.counts.slice(), guests: book.seedGuests.slice() };
+    }
+  });
+
+  var grid = document.getElementById("room-grid");
+
+  BOOKS.forEach(function (book) {
+    var card = document.createElement("article");
+    card.className = "room-card";
+
+    var optionsHtml = POSITIONS.map(function (p) { return '<option value="' + p + '">' + p + "</option>"; }).join("");
+
+    card.innerHTML =
+      book.cover +
+      '<div class="room-body">' +
+      '<div class="room-plaque"><span class="room-no">' + book.roomNo + "</span></div>" +
+      '<h3 class="room-title">' + book.title + "</h3>" +
+      '<p class="room-hook">' + book.hook + "</p>" +
+      '<p class="room-synopsis"><span class="room-synopsis-label">あらすじ</span>' + book.synopsis + "</p>" +
+      '<button type="button" class="map-toggle" aria-expanded="false">泣き所マップを見る</button>' +
+      '<div class="map-panel" hidden>' +
+      '  <div class="chart"></div>' +
+      '  <div class="chart-labels">' + POSITIONS.map(function (p) { return "<span>" + p + "</span>"; }).join("") + "</div>" +
+      '  <form class="guest-form">' +
+      '    <label>場面の位置<select name="position">' + optionsHtml + "</select></label>" +
+      '    <label>ひとこと（任意・100字まで）<textarea name="comment" maxlength="100" placeholder="どんな場面で心が動きましたか"></textarea></label>' +
+      '    <label>ニックネーム（任意）<input type="text" name="nickname" maxlength="20" placeholder="匿名"></label>' +
+      '    <button type="submit" class="guest-submit">記帳する</button>' +
+      "  </form>" +
+      '  <ul class="guest-list"></ul>' +
+      "</div>" +
+      "</div>";
+
+    grid.appendChild(card);
+
+    var toggle = card.querySelector(".map-toggle");
+    var panel = card.querySelector(".map-panel");
+    var chart = card.querySelector(".chart");
+    var list = card.querySelector(".guest-list");
+    var form = card.querySelector(".guest-form");
+
+    function renderChart() {
+      var counts = state[book.id].counts;
+      var max = Math.max.apply(null, counts.concat([1]));
+      chart.innerHTML = counts.map(function (c) {
+        var pct = Math.round((c / max) * 100);
+        return '<div class="bar"><span class="bar-count">' + c + '</span><span class="bar-fill" style="height:' + pct + '%"></span></div>';
+      }).join("");
+    }
+
+    function renderList() {
+      var guests = state[book.id].guests;
+      list.innerHTML = guests.slice().reverse().slice(0, 12).map(function (g) {
+        var name = g.nickname && g.nickname.trim() ? g.nickname : "匿名";
+        var comment = g.comment && g.comment.trim() ? g.comment : "（コメントなし）";
+        return "<li>" + comment + '<span class="g-meta">' + name + " ─ " + g.position + "</span></li>";
+      }).join("");
+    }
+
+    renderChart();
+    renderList();
+
+    toggle.addEventListener("click", function () {
+      var expanded = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", String(!expanded));
+      panel.hidden = expanded;
+      toggle.textContent = expanded ? "泣き所マップを見る" : "マップを閉じる";
+      if (!expanded) playRoomBell();
+    });
+
+    form.addEventListener("submit", function (evt) {
+      evt.preventDefault();
+      var position = form.elements.position.value;
+      var comment = form.elements.comment.value;
+      var nickname = form.elements.nickname.value;
+      var idx = POSITIONS.indexOf(position);
+      if (idx === -1) return;
+
+      state[book.id].counts[idx] += 1;
+      state[book.id].guests.push({ position: position, comment: comment, nickname: nickname });
+      saveState(state);
+      renderChart();
+      renderList();
+      form.reset();
+      playCheckinPing();
+    });
+  });
+})();
+</script>
+</body>
+</html>
