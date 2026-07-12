@@ -3,6 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="浅田次郎ファンのための小さな読書会。4つの客室で「泣き所」を語り合い、涙予報とチェックイン診断があなたの一冊をご案内します。">
+<meta property="og:title" content="浅田次郎読書会 ─ 涙と笑いは、同じページに宿る。">
+<meta property="og:description" content="「どこで泣いたか」を語り合う読書会アプリ。泣き所マップ・涙予報・チェックイン診断・全書読破ロードマップ。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta name="theme-color" content="#14213D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%2314213D' stroke='%23A97C24' stroke-width='6'/%3E%3Ctext x='50' y='66' font-size='48' text-anchor='middle' fill='%23D8B36B' font-family='serif'%3E%E5%AE%BF%3C/text%3E%3C/svg%3E">
 <title>浅田次郎読書会</title>
 <style>
   :root {
@@ -642,8 +649,149 @@
     text-underline-offset: 2px;
   }
 
+  html { scroll-behavior: smooth; }
+
+  .site-nav {
+    max-width: 880px;
+    margin: 0.9rem auto 0;
+    display: flex;
+    gap: 0.3rem 1.4rem;
+    flex-wrap: wrap;
+    font-size: 0.82rem;
+  }
+  .site-nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 0.1rem;
+  }
+  .site-nav a:hover { color: var(--accent-strong); border-bottom-color: var(--accent); }
+
+  .front-desk {
+    max-width: 880px;
+    margin: 0 auto 4rem;
+    padding: 0 1.5rem;
+  }
+  .front-desk-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.6rem 1.8rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  }
+  .bell-button {
+    flex-shrink: 0;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    background: var(--panel);
+    cursor: pointer;
+    font: inherit;
+    color: var(--accent-strong);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    transition: transform 0.1s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+  .bell-button:hover { background: var(--accent); color: var(--bg-elevated); }
+  .bell-button:active { transform: scale(0.93); }
+  .bell-button svg { width: 34px; height: 34px; }
+  .bell-button span { font-size: 0.6rem; letter-spacing: 0.14em; }
+  .front-desk-text { flex: 1 1 260px; }
+  .front-desk-text h2 { font-size: 1.25rem; margin: 0 0 0.4rem; }
+  .front-desk-text > p { color: var(--text-muted); font-size: 0.88rem; margin: 0; }
+  .concierge-line {
+    margin: 0.9rem 0 0;
+    background: var(--panel);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 0.7rem 1rem;
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+    font-size: 0.95rem;
+    color: var(--text);
+  }
+  .concierge-line[hidden] { display: none; }
+  .concierge-sign {
+    display: block;
+    text-align: right;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+  }
+
+  .tear-forecast {
+    display: flex;
+    align-items: baseline;
+    gap: 0.55rem;
+    flex-wrap: wrap;
+    font-size: 0.78rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    background: var(--panel);
+    border-radius: 6px;
+    padding: 0.5rem 0.75rem;
+    margin: 0;
+  }
+  .tear-forecast .tf-label {
+    flex-shrink: 0;
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    color: var(--accent-strong);
+  }
+  .tear-drops { flex-shrink: 0; letter-spacing: 0.08em; }
+
+  .checkin {
+    max-width: 1040px;
+    margin: 0 auto 4rem;
+    padding: 0 1.5rem;
+  }
+  .checkin-progress {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    color: var(--accent-strong);
+    margin: 0 0 0.5rem;
+  }
+  .checkin-question {
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 0 0 1.1rem;
+  }
+  .checkin-result-type {
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+    font-size: 1.4rem;
+    color: var(--accent-strong);
+    margin: 0 0 0.2rem;
+  }
+  .checkin-result-handk {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin: 0 0 0.9rem;
+  }
+  .checkin-result-desc { font-size: 0.92rem; margin: 0 0 1.2rem; max-width: 60ch; }
+  .checkin-room-link {
+    display: inline-block;
+    background: var(--accent-strong);
+    color: var(--bg-elevated);
+    text-decoration: none;
+    font-size: 0.88rem;
+    padding: 0.6rem 1.3rem;
+    border-radius: 999px;
+    margin-right: 0.8rem;
+  }
+  .checkin-room-link:hover { opacity: 0.9; }
+
   @media (prefers-reduced-motion: reduce) {
-    .bar-fill, .map-toggle, .roadmap-progress-bar { transition: none; }
+    html { scroll-behavior: auto; }
+    .bar-fill, .map-toggle, .roadmap-progress-bar, .bell-button { transition: none; }
   }
 </style>
 </head>
@@ -658,6 +806,13 @@
       </div>
       <p class="tagline">同好の会 ─ 笑って、泣いて、語り合う</p>
     </div>
+    <nav class="site-nav" aria-label="サイト内メニュー">
+      <a href="#mood">気分で選ぶ</a>
+      <a href="#checkin">チェックイン診断</a>
+      <a href="#rooms">客室キー</a>
+      <a href="#roadmap">読破ロードマップ</a>
+      <a href="board.html">掲示板</a>
+    </nav>
   </header>
 
   <section class="hero">
@@ -699,7 +854,26 @@
     <p class="hero-photo-caption">気づけば、二人とも同じ場面で胸がいっぱいになっていた。</p>
   </div>
 
-  <section class="mood-picker" aria-label="気分で選ぶ">
+  <section class="front-desk" aria-label="フロント">
+    <div class="front-desk-card">
+      <button type="button" class="bell-button" id="front-bell" aria-label="フロントベルを鳴らす">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <line x1="12" y1="4" x2="12" y2="7"/>
+          <line x1="10" y1="4" x2="14" y2="4"/>
+          <path d="M5 16a7 7 0 0 1 14 0"/>
+          <line x1="3" y1="16" x2="21" y2="16"/>
+        </svg>
+        <span>FRONT</span>
+      </button>
+      <div class="front-desk-text">
+        <h2>まずはフロントベルをどうぞ</h2>
+        <p>鳴らすたびに、支配人がひとこと申し上げます。連打されても、笑顔で対応いたします。</p>
+        <p class="concierge-line" id="concierge-line" hidden aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mood-picker" id="mood" aria-label="気分で選ぶ">
     <div class="mood-heading">
       <h2>今の気分で選ぶ</h2>
       <p>読みたい気分のボタンを押すと、おすすめの作品と、お供の一杯・読む場所を提案します。</p>
@@ -708,7 +882,15 @@
     <div class="mood-result" id="mood-result" hidden></div>
   </section>
 
-  <section class="rooms" aria-label="収録作品">
+  <section class="checkin" id="checkin" aria-label="チェックイン診断">
+    <div class="mood-heading">
+      <h2>チェックイン診断 ─ あなたの涙腺、何号室向き？</h2>
+      <p>フロントより3つの質問がございます。正直にお答えください。見栄を張ると、だいたい第四号室で報いを受けます。</p>
+    </div>
+    <div id="checkin-body"></div>
+  </section>
+
+  <section class="rooms" id="rooms" aria-label="収録作品">
     <div class="rooms-heading">
       <h2>客室キー</h2>
       <p>扉を開けると、その本の「泣き所マップ」と宿泊者の声が見られます。</p>
@@ -716,7 +898,7 @@
     <div class="room-grid" id="room-grid"></div>
   </section>
 
-  <section class="roadmap" aria-label="全書読破ロードマップ">
+  <section class="roadmap" id="roadmap" aria-label="全書読破ロードマップ">
     <div class="roadmap-heading">
       <h2>全書読破ロードマップ</h2>
       <p>読み終えた本にチェックを入れると、あなたの足跡が刻まれていきます。焦らず、自分のペースで。</p>
@@ -795,6 +977,7 @@
       hook: "強面の紳士たちと物書きが同じ屋根の下で鉢合わせる、箱根の一夜。",
       synopsis: "極道小説で名を上げた作家・木戸孝之介が、親分の法要に招かれて訪れた箱根の温泉ホテル。そこは訳あり客ばかりを迎える、任侠団体御用達の一風変わった宿だった。強面の客と気のいい従業員たちが繰り広げる、夏から始まる笑いと涙の連作長編。",
       counts: [2, 5, 7, 15],
+      forecast: { drops: 2, text: "晴れ、ときどき人情の通り雨。笑いすぎによる涙は予報の対象外です。" },
       seedGuests: [
         { position: "終盤", comment: "厳しいはずの人たちの不器用な優しさに、最後は笑いながら泣いた。", nickname: "行灯" }
       ]
@@ -807,6 +990,7 @@
       hook: "急死した課長が、なぜか美女の姿で会社に舞い戻る七日間。",
       synopsis: "働き盛りの46歳で急死した商社課長・椿山和昭。あの世の裁きの末、現世に戻れることになるが、なぜかその姿は絶世の美女に。残された家族や会社への想いを果たすため、彼は正体を隠したまま、たった数日の「生」をやり直す。",
       counts: [3, 8, 6, 18],
+      forecast: { drops: 3, text: "笑い前線の通過後、終盤に涙のにわか雨。傘は役に立ちません。" },
       seedGuests: [
         { position: "終盤", comment: "残していく家族への言葉に、電車の中で困った。", nickname: "夜行" }
       ]
@@ -819,6 +1003,7 @@
       hook: "パリの最高級ホテルに巻き起こる、日本人一家の予約トラブル騒動記。",
       synopsis: "パリの老舗高級ホテル「王妃の館」を舞台に、格安ツアーの手違いから同じ部屋がダブルブッキングされる大騒動。取材で訪れた作家や癖の強い旅行者たちが巻き込まれる、笑いの絶えないパリ滞在記。",
       counts: [4, 10, 9, 12],
+      forecast: { drops: 1, text: "爆笑前線が停滞中。降水はおもに笑い泣きによるものです。" },
       seedGuests: [
         { position: "中盤後半", comment: "騒動が積み重なるほど笑えて、読む手が止まらなかった。", nickname: "栞子" }
       ]
@@ -831,6 +1016,7 @@
       hook: "会ったこともない「母」からの手紙に導かれ、初老の男たちが雪深い里をたずねる、不思議な望郷の物語。",
       synopsis: "身寄りも故郷も持たない初老の男女三人のもとに、会ったこともない「母」からの招待状が届く。導かれるように雪深い東北の里を訪ねた彼らを、温かく迎えてくれた老母。その正体を知らぬまま、望郷の物語が静かに動き出す。",
       counts: [3, 6, 8, 20],
+      forecast: { drops: 5, text: "終盤、大粒の涙。ところにより号泣。バスタオルの待機をおすすめします。" },
       seedGuests: [
         { position: "終盤", comment: "誰にも母がいた、というただそれだけのことに胸を突かれた。", nickname: "雪径" }
       ]
@@ -1025,6 +1211,8 @@
       '<div class="room-plaque"><span class="room-no">' + book.roomNo + "</span></div>" +
       '<h3 class="room-title">' + book.title + "</h3>" +
       '<p class="room-hook">' + book.hook + "</p>" +
+      '<p class="tear-forecast"><span class="tf-label">涙予報</span><span class="tear-drops" role="img" aria-label="涙予報 5段階中' + book.forecast.drops + '">' +
+        new Array(book.forecast.drops + 1).join("💧") + "</span>" + book.forecast.text + "</p>" +
       '<p class="room-synopsis"><span class="room-synopsis-label">あらすじ</span>' + book.synopsis + "</p>" +
       '<button type="button" class="map-toggle" aria-expanded="false">泣き所マップを見る</button>' +
       '<div class="map-panel" hidden>' +
@@ -1195,6 +1383,144 @@
   });
 
   updateRoadmapProgress();
+
+  var CONCIERGE = [
+    "いらっしゃいませ。当館、幽霊は出ませんが、涙と笑いは必ず出ます。",
+    "ハンカチの貸出は行っておりません。第四号室のお客様はバスタオルをご持参ください。",
+    "チェックアウトの時刻はございません。一度読んだら、一生のお付き合いですので。",
+    "館内での号泣はご自由にどうぞ。ご安心ください、お隣のお客様も号泣中です。",
+    "お足元にご注意ください。第四号室の前の廊下は、涙で滑りやすくなっております。",
+    "本日は満室でございます。——あなたの積読棚が。",
+    "ルームサービスはクリームソーダからウイスキーまで。ページは進み、夜は更けます。",
+    "お忘れ物のご連絡です。昨夜のお客様が、涙腺を置いていかれました。"
+  ];
+  var bellBtn = document.getElementById("front-bell");
+  var conciergeLine = document.getElementById("concierge-line");
+  var lastConcierge = -1;
+  if (bellBtn && conciergeLine) {
+    bellBtn.addEventListener("click", function () {
+      playRoomBell();
+      var idx;
+      do {
+        idx = Math.floor(Math.random() * CONCIERGE.length);
+      } while (CONCIERGE.length > 1 && idx === lastConcierge);
+      lastConcierge = idx;
+      conciergeLine.innerHTML = "「" + CONCIERGE[idx] + '」<span class="concierge-sign">── 支配人</span>';
+      conciergeLine.hidden = false;
+    });
+  }
+
+  var QUIZ = [
+    {
+      q: "卒業式の「仰げば尊し」。あなたはどうなりますか？",
+      a: [
+        { t: "楽曲として冷静に鑑賞している", s: 0 },
+        { t: "二番あたりから雲行きがあやしい", s: 1 },
+        { t: "前奏の時点であふれている", s: 2 }
+      ]
+    },
+    {
+      q: "テレビで動物の親子が再会しました。さて？",
+      a: [
+        { t: "編集のうまさに感心する", s: 0 },
+        { t: "鼻の奥がツンとする", s: 1 },
+        { t: "ナレーターより先に泣いている", s: 2 }
+      ]
+    },
+    {
+      q: "電車の中で、泣ける本を開いてしまいました。対処法は？",
+      a: [
+        { t: "そもそも泣かないので問題ない", s: 0 },
+        { t: "天井を見上げて涙を戻す", s: 1 },
+        { t: "降りる予定のない駅で降りる", s: 2 }
+      ]
+    }
+  ];
+  var QUIZ_RESULTS = [
+    {
+      max: 1,
+      type: "鋼の涙腺型",
+      handk: "ご用意いただくもの：ハンカチ0.5枚（ほぼ飾りです）",
+      desc: "あなたの涙腺はダム級の堅牢さ。ですがご安心ください、当会はそのダムを決壊させるために存在します。まずは笑いから、搦め手でまいりましょう。",
+      room: { anchor: "ohinoyakata", title: "王妃の館", no: "第三号室" }
+    },
+    {
+      max: 3,
+      type: "標準装備型",
+      handk: "ご用意いただくもの：ハンカチ1枚",
+      desc: "泣くべきところで泣ける、実に健全な涙腺をお持ちです。笑わせておいて泣かせる、当館王道のコースへご案内します。",
+      room: { anchor: "prison-hotel", title: "プリズンホテル", no: "第一号室" }
+    },
+    {
+      max: 5,
+      type: "決壊注意報型",
+      handk: "ご用意いただくもの：ハンカチ2枚（乾いた予備を含む）",
+      desc: "すでに水位が高めでいらっしゃいます。序盤は笑えますので油断なさりがちですが、終盤に向けて避難経路——ティッシュ箱の位置をご確認ください。",
+      room: { anchor: "tsubakiyama", title: "椿山課長の七日間", no: "第二号室" }
+    },
+    {
+      max: 6,
+      type: "常時満水型",
+      handk: "ご用意いただくもの：バスタオル1枚（ハンカチでは間に合いません）",
+      desc: "お客様、読む前から目が潤んでいらっしゃいます。あなたのような方のために、第四号室をご用意いたしました。くれぐれも、電車の中ではお開きになりませんように。",
+      room: { anchor: "haha-no-matsu-sato", title: "母の待つ里", no: "第四号室" }
+    }
+  ];
+
+  var checkinBody = document.getElementById("checkin-body");
+  if (checkinBody) {
+    var quizIdx = 0;
+    var quizScore = 0;
+
+    function renderQuizQuestion() {
+      var item = QUIZ[quizIdx];
+      var answersHtml = item.a.map(function (ans, i) {
+        return '<button type="button" class="mood-button" data-score="' + ans.s + '"><span class="mood-button-title">' + ans.t + "</span></button>";
+      }).join("");
+      checkinBody.innerHTML =
+        '<p class="checkin-progress">質問 ' + (quizIdx + 1) + " / " + QUIZ.length + "</p>" +
+        '<p class="checkin-question">' + item.q + "</p>" +
+        '<div class="mood-buttons">' + answersHtml + "</div>";
+      Array.prototype.forEach.call(checkinBody.querySelectorAll(".mood-button"), function (btn) {
+        btn.addEventListener("click", function () {
+          quizScore += Number(btn.getAttribute("data-score"));
+          quizIdx += 1;
+          playCheckinPing();
+          if (quizIdx < QUIZ.length) {
+            renderQuizQuestion();
+          } else {
+            renderQuizResult();
+          }
+        });
+      });
+    }
+
+    function renderQuizResult() {
+      var result = QUIZ_RESULTS[0];
+      for (var i = 0; i < QUIZ_RESULTS.length; i++) {
+        if (quizScore <= QUIZ_RESULTS[i].max) { result = QUIZ_RESULTS[i]; break; }
+      }
+      checkinBody.innerHTML =
+        '<div class="mood-result">' +
+        '<div>' +
+        '<p class="checkin-progress">診断結果</p>' +
+        '<h3 class="checkin-result-type">' + result.type + "</h3>" +
+        '<p class="checkin-result-handk">' + result.handk + "</p>" +
+        '<p class="checkin-result-desc">' + result.desc + "</p>" +
+        '<a class="checkin-room-link" href="#room-' + result.room.anchor + '">' + result.room.no + "「" + result.room.title + "」へ</a>" +
+        '<button type="button" class="map-toggle" id="checkin-reset">もう一度診断する</button>' +
+        "</div></div>";
+      playRoomBell();
+      var resetBtn = document.getElementById("checkin-reset");
+      resetBtn.addEventListener("click", function () {
+        quizIdx = 0;
+        quizScore = 0;
+        renderQuizQuestion();
+      });
+    }
+
+    renderQuizQuestion();
+  }
 })();
 </script>
 </body>
